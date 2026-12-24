@@ -124,6 +124,9 @@ public static class ShopHooks
     )
     {
         orig(self, newHasBeenPurchased);
+        if (!IsShopTerminal(self))
+            return;
+
         var multiShopControllerForTerminal = FindMultiShopControllerForTerminal(self);
         if (!multiShopControllerForTerminal)
             return;
@@ -150,6 +153,13 @@ public static class ShopHooks
         ];
 
         InteractableUsedHandler.MarkUsed(InteractableCategory.Shop, shopObjects);
+    }
+
+    // Printers use ShopTerminalBehavior too, being close to a multishop doesn't make them part of it
+    private static bool IsShopTerminal(ShopTerminalBehavior terminal)
+    {
+        var marker = terminal.GetComponent<InteractableHighlightCategoryMarker>();
+        return !marker || marker.Category == InteractableCategory.Shop;
     }
 
     private static MultiShopController FindMultiShopControllerForTerminal(
@@ -199,7 +209,7 @@ public static class ShopHooks
         foreach (var terminal in allTerminals)
         {
             // Skip the current terminal
-            if (terminal == self)
+            if (terminal == self || !IsShopTerminal(terminal))
             {
                 continue;
             }
