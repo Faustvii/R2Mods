@@ -33,6 +33,11 @@ public static class ShopHooks
         if (self.Networkavailable)
             return;
 
+        // The soda machine is unavailable while it vends, it is only used up after its last purchase
+        if (self.TryGetComponent<VendingMachineBehavior>(out var vendingMachine)
+            && vendingMachine.purchaseCount < vendingMachine.maxPurchases)
+            return;
+
         var interactableCategoryMarker = self.GetComponent<InteractableHighlightCategoryMarker>();
         if (!interactableCategoryMarker)
             return;
