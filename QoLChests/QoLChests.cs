@@ -18,7 +18,7 @@ namespace Faust.QoLChests
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "Faust";
         public const string PluginName = nameof(QoLChests);
-        public const string PluginVersion = "1.3.7";
+        public const string PluginVersion = "1.3.8";
 
         protected void Awake()
         {
