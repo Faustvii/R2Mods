@@ -8,6 +8,10 @@ For feature suggestions or bug reports go [here](https://github.com/Faustvii/R2M
 
 ## Changelog
 
+### 1.3.8
+
+- Fixed soda machine and printers being hidden when they shouldn't (@saulcapital)
+
 ### 1.3.7
 
 - Added range highlighting (Highlights only when within a certain range)
